@@ -1,6 +1,6 @@
 /* Gwunderfink · Ausgabe-Seite (mobile first, wird aus WhatsApp geöffnet) */
 body.edition{background:#fff}
-.ed-head{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ed-head{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ed-head .logo img{height:32px}
 .ed-meta{margin:0;font-size:.85rem;color:var(--grau);text-align:right}
 .ed-main{max-width:640px;margin:0 auto;padding:28px 16px 40px}

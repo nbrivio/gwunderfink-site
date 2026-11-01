@@ -108,12 +108,16 @@ mark{background:linear-gradient(transparent 48%,var(--sunny) 48%,var(--sunny) 94
   .paper{max-width:170px;font-size:.84rem}
   .p1{left:0}.p2{right:0}
 }
-/* Ladesequenz: einmal, dann Ruhe */
-.hero-copy>*,.stage>*{opacity:0}
-.hero-copy>*{transform:translateY(14px)}
-.stage .fink{transform:translateY(30px) scale(.97)}
-.paper{transform:translateY(16px) rotate(var(--rot,0deg)) scale(.92)}
-.sticker{transform:scale(.6) rotate(var(--rot,-8deg))}
+/* Ladesequenz: einmal, dann Ruhe. Die Startzustaende haengen an .js, damit der
+   Inhalt ohne JavaScript sofort sichtbar ist statt dauerhaft unsichtbar zu bleiben. */
+.js .hero-copy>*,.js .stage>*{opacity:0}
+.js .hero-copy>*{transform:translateY(14px)}
+.js .stage .fink{transform:translateY(30px) scale(.97)}
+.js .paper{transform:translateY(16px) rotate(var(--rot,0deg)) scale(.92)}
+.js .sticker{transform:scale(.6) rotate(var(--rot,-8deg))}
+/* Ohne JavaScript gilt der Endzustand der Animation, nicht der Startzustand. */
+html:not(.js) .paper{transform:rotate(var(--rot,0deg))}
+html:not(.js) .sticker{transform:rotate(var(--rot,-8deg))}
 body.ready .hero-copy>:nth-child(1){animation:rise .6s .05s cubic-bezier(.2,.7,.2,1) forwards}
 body.ready .hero-copy>:nth-child(2){animation:rise .7s .15s cubic-bezier(.2,.7,.2,1) forwards}
 body.ready .hero-copy>:nth-child(3){animation:rise .6s .3s cubic-bezier(.2,.7,.2,1) forwards}
@@ -318,7 +322,7 @@ body.preorder .only-live{display:none!important}
 
 /* ---------- Dezente Scroll-Animationen ---------- */
 @media (prefers-reduced-motion: no-preference){
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
   .reveal.in{opacity:1;transform:none}
 }
 

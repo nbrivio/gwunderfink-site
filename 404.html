@@ -7,6 +7,15 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <script>(function(){var m=location.pathname.match(/^\/a\/([\w-]+)\/?$/);if(m){location.replace("/ausgabe.html?id="+encodeURIComponent(m[1])+location.hash);}})();</script>
+<script>/* Sicherheitsnetz: der Inhalt bleibt sichtbar, auch wenn die Animationsskripte nicht
+   laufen. Es greift nur im Notfall, also wenn body.ready kurz nach dem Laden noch fehlt,
+   und laesst die normale Animation damit unberuehrt. Alte Syntax, damit es ueberall laeuft. */
+(function(){var d=document,w=window;d.documentElement.className+=" js";
+function frei(){try{if(d.body){d.body.classList.add("ready");}
+var r=d.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.add("in");}}catch(e){}}
+function pruefen(){try{if(d.body&&d.body.classList.contains("ready")){return;}}catch(e){}frei();}
+if(w.addEventListener){w.addEventListener("load",function(){setTimeout(pruefen,800);},false);}
+setTimeout(pruefen,4000);})();</script>
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in"><a class="logo" href="/"><img class="wm" src="/assets/wortmarke.webp" alt="Gwunderfink" height="46"></a></div></header>
