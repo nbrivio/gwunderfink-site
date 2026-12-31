@@ -1,6 +1,6 @@
 /* ============================================================
    Gwunderfink · Design System 3.0
-   Tokens aus Master-Prompt · Fredoka (Display) + Inter (Text)
+   Tokens aus Master-Prompt · Fredoka (Display) + Figtree (Text)
    Radius-System: 8 / 16 / 24 · keine Verläufe · eine Ladesequenz
    ============================================================ */
 :root{
@@ -13,7 +13,7 @@
   --gruen:var(--forest); --gruen-tief:var(--forest-deep); --gruen-hell:var(--forest-soft); --gelb:var(--sunny); --gelb-marker:var(--sunny-soft); --gelb-tief:#E0B43A;
   --blau:#2E6E99; --creme:var(--cream); --himmel:var(--sky-soft); --tinte:var(--ink); --grau:var(--ink-soft); --linie:var(--line); --weiss:#fff;
   /* Typo */
-  --display:"Fredoka","Nunito",system-ui,sans-serif; --text:"Inter",system-ui,-apple-system,sans-serif;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --text:"Figtree",system-ui,-apple-system,sans-serif;
   --fs-0:clamp(.86rem,.8rem + .2vw,.95rem); --fs-1:clamp(1rem,.95rem + .25vw,1.125rem); --fs-2:clamp(1.15rem,1.05rem + .5vw,1.35rem);
   --fs-3:clamp(1.5rem,1.2rem + 1.4vw,2.2rem); --fs-4:clamp(2rem,1.5rem + 2.4vw,3.3rem); --fs-5:clamp(2.5rem,1.6rem + 3.6vw,4.4rem);
   /* Raster */
@@ -165,8 +165,8 @@ body.ready .stage .sticker{animation:pops .5s 1.7s cubic-bezier(.3,1.5,.5,1) for
 .wa-row{display:flex;gap:6px}.wa-row .wa-btn{flex:1}
 .edition-copy h2{margin-bottom:.5em}
 .rules{list-style:none;padding:0;margin:1.5em 0 0;display:grid;gap:18px}
-.rules li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
-.rules .mark{width:40px;height:40px;border-radius:var(--r-s);background:var(--sunny-soft);display:grid;place-items:center;font-size:1.2rem}
+.rules li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.rules .mark{width:52px;height:52px;transform:rotate(var(--rot,-4deg))}.rules li:nth-child(2) .mark{--rot:3deg}.zeichen{display:block;filter:drop-shadow(0 1px 1.5px rgba(14,77,62,.28))}
 .rules b{display:block;font-family:var(--display);font-weight:600;color:var(--forest);font-size:var(--fs-2);line-height:1.2;margin-bottom:2px}
 .rules p{margin:0;color:var(--ink-soft)}
 @media(max-width:860px){.edition{grid-template-columns:1fr}}
@@ -336,4 +336,4 @@ body.preorder .only-live{display:none!important}
 }
 
 /* Beschriftung Beispielausgabe */
-.wa-label{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4A6B52;margin:0 0 8px}
+.wa-label{font:600 12px/1.3 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4A6B52;margin:0 0 8px}
