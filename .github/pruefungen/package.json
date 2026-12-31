@@ -1,0 +1,11 @@
+{
+  "name": "pruefungen",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "pruefen": "node seiten.mjs && node browser.mjs" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}
