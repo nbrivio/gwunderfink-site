@@ -2,22 +2,15 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://amfsmbjarmkavhzsbrdd.supabase.co; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mein Abo | Gwunderfink</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/fink-avatar.png">
+<link rel="icon" href="assets/fink-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="konto.css">
-<script>/* Sicherheitsnetz: der Inhalt bleibt sichtbar, auch wenn die Animationsskripte nicht
-   laufen. Es greift nur im Notfall, also wenn body.ready kurz nach dem Laden noch fehlt,
-   und laesst die normale Animation damit unberuehrt. Alte Syntax, damit es ueberall laeuft. */
-(function(){var d=document,w=window;d.documentElement.className+=" js";
-function frei(){try{if(d.body){d.body.classList.add("ready");}
-var r=d.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.add("in");}}catch(e){}}
-function pruefen(){try{if(d.body&&d.body.classList.contains("ready")){return;}}catch(e){}frei();}
-if(w.addEventListener){w.addEventListener("load",function(){setTimeout(pruefen,800);},false);}
-setTimeout(pruefen,4000);})();</script>
+<script src="/netz.js"></script>
 </head>
 <body>
 
