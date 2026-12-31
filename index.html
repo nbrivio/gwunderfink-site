@@ -2,6 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://amfsmbjarmkavhzsbrdd.supabase.co; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gwunderfink | Lokale Familienideen per WhatsApp. Gratis in der Testphase.</title>
 <meta name="description" content="Jeden Donnerstag um 8 Uhr: drei bis fünf geprüfte Ausflüge und Familienideen rund um deinen Ort im Aargau, direkt in WhatsApp. Eine Nachricht pro Woche.">
@@ -22,20 +23,12 @@
 <meta name="twitter:image" content="https://gwunderfink.ch/assets/og.jpg">
 <link rel="canonical" href="https://gwunderfink.ch/">
 <meta name="theme-color" content="#F5ECDD">
-<link rel="icon" href="assets/fink-avatar.png">
+<link rel="icon" href="assets/fink-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/fink-wink-sm.webp" imagesrcset="assets/fink-wink-sm.webp 450w, assets/fink-wink.webp 900w" imagesizes="(max-width:900px) 80vw, 42vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/fink-wink-sm.webp" imagesrcset="assets/fink-wink-sm.webp 450w, assets/fink-wink-md.webp 640w, assets/fink-wink.webp 900w" imagesizes="(max-width:900px) 80vw, 42vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gwunderfink.ch/#organisation","name":"Ryse Solutions KLG","url":"https://gwunderfink.ch/","email":"hallo@gwunderfink.ch","address":{"@type":"PostalAddress","streetAddress":"Talackerstrasse 15","postalCode":"5037","addressLocality":"Muhen","addressCountry":"CH"},"identifier":{"@type":"PropertyValue","propertyID":"UID","value":"CHE-268.832.753"}},{"@type":"WebSite","@id":"https://gwunderfink.ch/#website","url":"https://gwunderfink.ch/","name":"Gwunderfink","description":"Jeden Donnerstag um 8 Uhr: drei bis fünf geprüfte Ausflüge und Familienideen rund um deinen Ort im Aargau, direkt in WhatsApp. Eine Nachricht pro Woche.","inLanguage":"de-CH","publisher":{"@id":"https://gwunderfink.ch/#organisation"}},{"@type":"WebPage","@id":"https://gwunderfink.ch/#seite","url":"https://gwunderfink.ch/","name":"Dein Wochenende hat soeben einen neuen besten Freund.","description":"Jeden Donnerstag um 8 Uhr: drei bis fünf geprüfte Ausflüge und Familienideen rund um deinen Ort im Aargau, direkt in WhatsApp. Eine Nachricht pro Woche.","inLanguage":"de-CH","isPartOf":{"@id":"https://gwunderfink.ch/#website"}}]}</script>
-<script>/* Sicherheitsnetz: der Inhalt bleibt sichtbar, auch wenn die Animationsskripte nicht
-   laufen. Es greift nur im Notfall, also wenn body.ready kurz nach dem Laden noch fehlt,
-   und laesst die normale Animation damit unberuehrt. Alte Syntax, damit es ueberall laeuft. */
-(function(){var d=document,w=window;d.documentElement.className+=" js";
-function frei(){try{if(d.body){d.body.classList.add("ready");}
-var r=d.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.add("in");}}catch(e){}}
-function pruefen(){try{if(d.body&&d.body.classList.contains("ready")){return;}}catch(e){}frei();}
-if(w.addEventListener){w.addEventListener("load",function(){setTimeout(pruefen,800);},false);}
-setTimeout(pruefen,4000);})();</script>
+<script src="/netz.js"></script>
 </head>
 <body class="preorder">
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -83,7 +76,7 @@ setTimeout(pruefen,4000);})();</script>
 
     <div class="stage" aria-label="Der Gwunderfink mit seiner Tasche voller Ideen">
       <div class="sun" aria-hidden="true"></div>
-      <img class="fink" src="assets/fink-wink-sm.webp" srcset="assets/fink-wink-sm.webp 450w, assets/fink-wink.webp 900w" sizes="(max-width:900px) 80vw, 42vw" alt="Der Gwunderfink, ein kleiner, flauschiger Vogel mit blauer Seemannsmütze und grüner Umhängetasche voller Postkarten" width="900" height="900">
+      <img class="fink" src="assets/fink-wink-sm.webp" srcset="assets/fink-wink-sm.webp 450w, assets/fink-wink-md.webp 640w, assets/fink-wink.webp 900w" sizes="(max-width:900px) 80vw, 42vw" alt="Der Gwunderfink, ein kleiner, flauschiger Vogel mit blauer Seemannsmütze und grüner Umhängetasche voller Postkarten" width="900" height="900">
       <div class="paper ticket p1" aria-hidden="true"><b>Dampfbahn-Fahrtag</b><small>So 13:00 · Bremgarten · CHF&nbsp;8</small></div>
       <div class="paper card p2" aria-hidden="true"><b>Kinderatelier</b><small>Sa 10:00 · Wohlen · gratis</small></div>
       <div class="paper note p3" aria-hidden="true"><b>Gut zu wissen</b><small>Der Zirkuszug fährt schon um 9.</small></div>
@@ -252,11 +245,11 @@ setTimeout(pruefen,4000);})();</script>
         <p>Lokale Familienideen per WhatsApp.<br>Ein Angebot der Ryse Solutions KLG, Muhen AG.</p>
       </div>
       <div>
-        <h4>Gwunderfink</h4>
+        <h2>Gwunderfink</h2>
         <ul><li><a href="#ausgabe">Die Ausgabe</a></li><li><a href="#so">So arbeitet der Fink</a></li><li><a href="#mitmachen">Mitmachen</a></li><li><a href="#fragen">Fragen</a></li></ul>
       </div>
       <div>
-        <h4>Rechtliches</h4>
+        <h2>Rechtliches</h2>
         <ul><li><a href="legal/agb.html">AGB</a></li><li><a href="legal/datenschutz.html">Datenschutz</a></li><li><a href="legal/impressum.html">Impressum</a></li><li><a href="legal/support.html">Support &amp; Kontakt</a></li></ul>
       </div>
     </div>

@@ -100,7 +100,7 @@ mark{background:linear-gradient(transparent 48%,var(--sunny) 48%,var(--sunny) 94
 .p1{top:6%;left:-4%;--rot:-7deg;z-index:2}
 .p2{top:30%;right:-6%;--rot:5deg;z-index:4}
 .p3{bottom:4%;left:-4%;--rot:3deg;z-index:4}
-.sticker{position:absolute;z-index:5;background:var(--coral);color:#fff;font:700 .82rem/1 var(--display);padding:10px 12px;border-radius:999px;transform:rotate(var(--rot,-8deg));box-shadow:0 0 0 3px #fff;letter-spacing:.01em}
+.sticker{position:absolute;z-index:5;background:var(--coral);color:var(--forest-deep);font:700 .82rem/1 var(--display);padding:10px 12px;border-radius:999px;transform:rotate(var(--rot,-8deg));box-shadow:0 0 0 3px #fff;letter-spacing:.01em}
 .s-new{top:4%;right:4%;--rot:8deg}
 @media(max-width:900px){
   .hero-in{grid-template-columns:1fr;min-height:0}
@@ -161,7 +161,7 @@ body.ready .stage .sticker{animation:pops .5s 1.7s cubic-bezier(.3,1.5,.5,1) for
 .bubble .tips span{display:block;padding:3px 0}
 .bubble .foot{color:var(--ink-soft);font-size:.78rem;margin:0}
 .bubble time{position:absolute;right:10px;bottom:6px;font-size:.68rem;color:var(--ink-soft)}
-.wa-btn{background:#fff;color:#0A7CFF;text-align:center;border-radius:12px;padding:9px;margin-top:6px;font-weight:600;font-size:.9rem}
+.wa-btn{background:#fff;color:#0062D1;text-align:center;border-radius:12px;padding:9px;margin-top:6px;font-weight:600;font-size:.9rem}
 .wa-row{display:flex;gap:6px}.wa-row .wa-btn{flex:1}
 .edition-copy h2{margin-bottom:.5em}
 .rules{list-style:none;padding:0;margin:1.5em 0 0;display:grid;gap:18px}
@@ -253,7 +253,7 @@ body.ready .stage .sticker{animation:pops .5s 1.7s cubic-bezier(.3,1.5,.5,1) for
 /* ---------- Footer ---------- */
 footer{padding:48px 0 40px;color:var(--ink-soft);font-size:var(--fs-0)}
 .foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;border-top:1px solid var(--line);padding-top:36px}
-.foot-in h4{font-family:var(--display);font-weight:600;color:var(--forest);margin:0 0 .6em;font-size:1rem}
+.foot-in h2{font-family:var(--display);font-weight:600;line-height:inherit;letter-spacing:normal;text-wrap:wrap;color:var(--forest);margin:0 0 .6em;font-size:1rem}
 .foot-in ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot-in a{color:var(--forest);text-decoration:none}
 .foot-in a:hover{text-decoration:underline;text-decoration-color:var(--sunny);text-decoration-thickness:2px}
@@ -262,13 +262,21 @@ footer{padding:48px 0 40px;color:var(--ink-soft);font-size:var(--fs-0)}
 @media(max-width:700px){.foot-in{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 /* ---------- Subseiten (Legal, Danke) ---------- */
-.page{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--gutter) 80px}
+.page{overflow-wrap:break-word;max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--gutter) 80px}
 .page h1{font-size:var(--fs-4)}
 .page h2{font-size:var(--fs-3);margin-top:1.6em}
 .page h3{margin-top:1.2em}
 .page .meta{color:var(--ink-soft);font-size:var(--fs-0);margin-bottom:2em}
 .page table{border-collapse:collapse;width:100%;font-size:var(--fs-0);margin:1em 0}
 .page th,.page td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+/* Am Telefon steht jede Tabellenzeile als Block, statt seitlich hinauszulaufen. */
+@media(max-width:600px){
+  .page tr:has(th){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .page table,.page tbody,.page tr,.page td{display:block}
+  .page tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .page td{padding:0 0 8px;border:0;overflow-wrap:anywhere}
+  .page td::before{content:attr(data-label);display:block;font-weight:600;color:var(--forest)}
+}
 .page th{color:var(--forest);font-weight:600}
 .page .back{display:inline-block;margin-bottom:1.5em;color:var(--forest);font-weight:600;text-decoration:none}
 .page .back:hover{text-decoration:underline}
@@ -278,6 +286,7 @@ footer{padding:48px 0 40px;color:var(--ink-soft);font-size:var(--fs-0)}
 .doclist span{color:var(--ink-soft);font-size:var(--fs-0)}
 .code{display:flex;gap:10px;align-items:stretch;margin:1.5em 0}
 .code input{font:700 1.6rem/1 var(--text);letter-spacing:.3em;text-align:center;padding:14px;border:2px solid var(--forest);border-radius:var(--r-s);width:12ch}
+@media(max-width:420px){.code{flex-direction:column}.code input{width:100%}}
 .callout{background:var(--sunny-soft);border-radius:var(--r-m);padding:16px 18px;margin:1.2em 0}
 
 /* ---------- Asset-Platzierungen 3.0 ---------- */

@@ -76,28 +76,36 @@ if (form) {
     let box = document.getElementById("interest-box");
     if (!box) { box = document.createElement("div"); box.id = "interest-box"; box.className = "interest-box"; form.appendChild(box); }
     box.hidden = false;
-    box.innerHTML =
-      '<h3>Der Fink ist noch nicht bei dir.</h3>' +
-      '<p>gwunderfink startet im Kanton Aargau. ' + (info && info.found ? place + ' ist noch nicht dabei.' : 'Diese Region kennt der Fink noch nicht.') +
-      ' Trag dich ein, und wir melden uns, sobald wir deine Gegend aufschalten. So entscheidest du mit, welche Region als Nächstes kommt.</p>' +
-      '<button type="button" class="btn btn-primary btn-lg" id="interest-btn">Benachrichtige mich</button>' +
-      '<p class="form-msg" id="interest-msg" role="status" aria-live="polite"></p>';
+    // Alles aus der Schnittstelle kommt als Text hinein, nie als HTML.
+    const ibtn = el("button", "Benachrichtige mich", { type: "button", className: "btn btn-primary btn-lg", id: "interest-btn" });
+    const imsg = el("p", "", { className: "form-msg", id: "interest-msg", role: "status", ariaLive: "polite" });
+    box.replaceChildren(
+      el("h3", "Der Fink ist noch nicht bei dir."),
+      el("p", `gwunderfink startet im Kanton Aargau. ${info && info.found ? place + " ist noch nicht dabei." : "Diese Region kennt der Fink noch nicht."} Trag dich ein, und wir melden uns, sobald wir deine Gegend aufschalten. So entscheidest du mit, welche Region als Nächstes kommt.`),
+      ibtn, imsg);
     box.scrollIntoView({ behavior: "smooth", block: "center" });
-    const ibtn = box.querySelector("#interest-btn");
-    const imsg = box.querySelector("#interest-msg");
     ibtn.addEventListener("click", async () => {
       ibtn.disabled = true; ibtn.textContent = "Einen Moment …";
       try {
         const r = await fetch(`${CONFIG.functionsUrl}/waitlist-join`, { method: "POST", headers: fnHeaders({ "content-type": "application/json" }), body: JSON.stringify({ phone, plz, first_name: firstName }) });
         const d = await r.json();
         if (!r.ok || !d.ok) throw new Error(d.error || "server");
-        box.innerHTML = '<h3>Du stehst auf der Liste' + (d.name ? " für " + d.name : "") + '.</h3><p>Der Fink meldet sich, sobald deine Region aufgeschaltet ist. Versprochen, kein Spam.</p>';
+box.replaceChildren(
+          el("h3", `Du stehst auf der Liste${d.name ? " für " + d.name : ""}.`),
+          el("p", "Der Fink meldet sich, sobald deine Region aufgeschaltet ist. Versprochen, kein Spam."));
       } catch {
         imsg.className = "form-msg err"; imsg.textContent = "Das hat nicht geklappt. Schreib uns an hallo@gwunderfink.ch.";
         ibtn.disabled = false; ibtn.textContent = "Benachrichtige mich";
       }
     });
   }
+}
+function el(tag, text, { role, ariaLive, ...rest } = {}) {
+  const n = Object.assign(document.createElement(tag), rest);
+  n.textContent = text;
+  if (role) n.setAttribute("role", role);
+  if (ariaLive) n.setAttribute("aria-live", ariaLive);
+  return n;
 }
 function normalizePhone(raw) {
   let p = String(raw || "").replace(/[\s\-()/.]/g, "");

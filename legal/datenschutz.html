@@ -2,6 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://amfsmbjarmkavhzsbrdd.supabase.co; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Datenschutzerklärung von Gwunderfink. Der Fink wo weiss, wo's lauft.">
 
@@ -22,19 +23,11 @@
 <title>Datenschutzerklärung | Gwunderfink</title>
 <meta name="description" content="Welche Daten der Gwunderfink speichert, wofür und wie lange.">
 <meta name="theme-color" content="#F5ECDD">
-<link rel="icon" href="../assets/fink-avatar.png">
+<link rel="icon" href="../assets/fink-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gwunderfink.ch/#organisation","name":"Ryse Solutions KLG","url":"https://gwunderfink.ch/","email":"hallo@gwunderfink.ch","address":{"@type":"PostalAddress","streetAddress":"Talackerstrasse 15","postalCode":"5037","addressLocality":"Muhen","addressCountry":"CH"},"identifier":{"@type":"PropertyValue","propertyID":"UID","value":"CHE-268.832.753"}},{"@type":"WebSite","@id":"https://gwunderfink.ch/#website","url":"https://gwunderfink.ch/","name":"Gwunderfink","description":"Jeden Donnerstag um 8 Uhr: drei bis fünf geprüfte Ausflüge, Anlässe und Familienideen rund um deinen Ort im Aargau, direkt in WhatsApp. In der Testphase gratis, eine Nachricht pro Woche, jederzeit abbestellbar.","inLanguage":"de-CH","publisher":{"@id":"https://gwunderfink.ch/#organisation"}},{"@type":"WebPage","@id":"https://gwunderfink.ch/legal/datenschutz.html#seite","url":"https://gwunderfink.ch/legal/datenschutz.html","name":"Datenschutzerklärung","description":"Datenschutzerklärung von Gwunderfink. Der Fink wo weiss, wo's lauft.","inLanguage":"de-CH","isPartOf":{"@id":"https://gwunderfink.ch/#website"}},{"@type":"BreadcrumbList","@id":"https://gwunderfink.ch/legal/datenschutz.html#krumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://gwunderfink.ch/"},{"@type":"ListItem","position":2,"name":"Datenschutz","item":"https://gwunderfink.ch/legal/datenschutz.html"}]}]}</script>
-<script>/* Sicherheitsnetz: der Inhalt bleibt sichtbar, auch wenn die Animationsskripte nicht
-   laufen. Es greift nur im Notfall, also wenn body.ready kurz nach dem Laden noch fehlt,
-   und laesst die normale Animation damit unberuehrt. Alte Syntax, damit es ueberall laeuft. */
-(function(){var d=document,w=window;d.documentElement.className+=" js";
-function frei(){try{if(d.body){d.body.classList.add("ready");}
-var r=d.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.add("in");}}catch(e){}}
-function pruefen(){try{if(d.body&&d.body.classList.contains("ready")){return;}}catch(e){}frei();}
-if(w.addEventListener){w.addEventListener("load",function(){setTimeout(pruefen,800);},false);}
-setTimeout(pruefen,4000);})();</script>
+<script src="/netz.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -57,14 +50,14 @@ setTimeout(pruefen,4000);})();</script>
 
 <h2>3. Welche Daten wir bearbeiten</h2>
 <table>
-<tr><th>Kategorie</th><th>Beispiele</th><th>Woher</th></tr>
-<tr><td>Abonnentendaten</td><td>Mobilnummer (E.164), Vorname (optional), gewählte Ortschaft</td><td>von dir bei der Bestellung</td></tr>
-<tr><td>Einwilligung</td><td>Zeitpunkt, Wortlaut und Version des Einwilligungstexts, gekürzter Hash der IP-Adresse, Browser-Kennung</td><td>bei der Bestellung</td></tr>
-<tr><td>Verifizierung</td><td>Bestätigungscode, Zeitpunkt der Bestätigung</td><td>beim Bestätigen der Nummer</td></tr>
-<tr><td>Abo- und Zahlungsstatus</td><td>Status (Gratisphase, aktiv, gekündigt), Beginn und Ende der Gratisphase, Stripe-Kunden- und Abo-ID</td><td>von Stripe</td></tr>
-<tr><td>Zustelldaten</td><td>Ausgabe-ID, Versand-/Zustellstatus, Nachrichten-ID von WhatsApp</td><td>von WhatsApp/Meta</td></tr>
-<tr><td>Rückmeldungen</td><td>Antworten wie STOP, 👍/👎 oder kurze Textantworten</td><td>von dir in WhatsApp</td></tr>
-<tr><td>Technische Daten</td><td>Server-Logs der Website (IP-Adresse, Zeitpunkt, aufgerufene Seite)</td><td>Hosting-Anbieter</td></tr>
+<tr><th scope="col">Kategorie</th><th scope="col">Beispiele</th><th scope="col">Woher</th></tr>
+<tr><td data-label="Kategorie">Abonnentendaten</td><td data-label="Beispiele">Mobilnummer (E.164), Vorname (optional), gewählte Ortschaft</td><td data-label="Woher">von dir bei der Bestellung</td></tr>
+<tr><td data-label="Kategorie">Einwilligung</td><td data-label="Beispiele">Zeitpunkt, Wortlaut und Version des Einwilligungstexts, gekürzter Hash der IP-Adresse, Browser-Kennung</td><td data-label="Woher">bei der Bestellung</td></tr>
+<tr><td data-label="Kategorie">Verifizierung</td><td data-label="Beispiele">Bestätigungscode, Zeitpunkt der Bestätigung</td><td data-label="Woher">beim Bestätigen der Nummer</td></tr>
+<tr><td data-label="Kategorie">Abo- und Zahlungsstatus</td><td data-label="Beispiele">Status (Gratisphase, aktiv, gekündigt), Beginn und Ende der Gratisphase, Stripe-Kunden- und Abo-ID</td><td data-label="Woher">von Stripe</td></tr>
+<tr><td data-label="Kategorie">Zustelldaten</td><td data-label="Beispiele">Ausgabe-ID, Versand-/Zustellstatus, Nachrichten-ID von WhatsApp</td><td data-label="Woher">von WhatsApp/Meta</td></tr>
+<tr><td data-label="Kategorie">Rückmeldungen</td><td data-label="Beispiele">Antworten wie STOP, 👍/👎 oder kurze Textantworten</td><td data-label="Woher">von dir in WhatsApp</td></tr>
+<tr><td data-label="Kategorie">Technische Daten</td><td data-label="Beispiele">Server-Logs der Website (IP-Adresse, Zeitpunkt, aufgerufene Seite)</td><td data-label="Woher">Hosting-Anbieter</td></tr>
 </table>
 <p><strong>Was wir nicht bearbeiten:</strong> Kreditkarten- oder TWINT-Daten (nur Stripe), Wohnadressen, GPS-Standorte, Namen oder Alter deiner Kinder, Inhalte anderer WhatsApp-Chats.</p>
 
@@ -81,11 +74,11 @@ setTimeout(pruefen,4000);})();</script>
 
 <h2>5. Dienstleister und Datenübermittlung</h2>
 <table>
-<tr><th>Dienstleister</th><th>Zweck</th><th>Standort / Schutz</th></tr>
-<tr><td>Meta Platforms Ireland Ltd. (WhatsApp Business Platform)</td><td>Zustellung der Nachrichten, Verifizierungscode, Empfang von STOP und Rückmeldungen</td><td>Irland / USA; Standardvertragsklauseln, Data Privacy Framework</td></tr>
-<tr><td>Stripe Payments Europe Ltd.</td><td>Zahlungsmittel, Abrechnung, Abo-Verwaltung, Kundenportal</td><td>Irland / USA; Standardvertragsklauseln. Stripe erhält Nummer und E-Mail nur, soweit du sie im Zahlungsformular eingibst.</td></tr>
-<tr><td>Supabase Inc.</td><td>Datenbank und Server-Funktionen</td><td>Region EU (Frankfurt); Auftragsverarbeitungsvertrag</td></tr>
-<tr><td>Cloudflare Inc.</td><td>Hosting der Website, Schutz vor Angriffen</td><td>Weltweit, EU-Standort bevorzugt; Standardvertragsklauseln</td></tr>
+<tr><th scope="col">Dienstleister</th><th scope="col">Zweck</th><th scope="col">Standort / Schutz</th></tr>
+<tr><td data-label="Dienstleister">Meta Platforms Ireland Ltd. (WhatsApp Business Platform)</td><td data-label="Zweck">Zustellung der Nachrichten, Verifizierungscode, Empfang von STOP und Rückmeldungen</td><td data-label="Standort / Schutz">Irland / USA; Standardvertragsklauseln, Data Privacy Framework</td></tr>
+<tr><td data-label="Dienstleister">Stripe Payments Europe Ltd.</td><td data-label="Zweck">Zahlungsmittel, Abrechnung, Abo-Verwaltung, Kundenportal</td><td data-label="Standort / Schutz">Irland / USA; Standardvertragsklauseln. Stripe erhält Nummer und E-Mail nur, soweit du sie im Zahlungsformular eingibst.</td></tr>
+<tr><td data-label="Dienstleister">Supabase Inc.</td><td data-label="Zweck">Datenbank und Server-Funktionen</td><td data-label="Standort / Schutz">Region EU (Frankfurt); Auftragsverarbeitungsvertrag</td></tr>
+<tr><td data-label="Dienstleister">Cloudflare Inc.</td><td data-label="Zweck">Hosting der Website, Schutz vor Angriffen</td><td data-label="Standort / Schutz">Weltweit, EU-Standort bevorzugt; Standardvertragsklauseln</td></tr>
 </table>
 <p>Bei Übermittlungen in Länder ohne angemessenes Datenschutzniveau stützen wir uns auf die vom EDÖB anerkannten Standardvertragsklauseln bzw. das Swiss-US Data Privacy Framework.</p>
 
