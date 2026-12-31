@@ -29,6 +29,15 @@ async function load() {
   render(DEMO);
 }
 
+// Gezeichnete Sticker statt Emojis. Die Schnittstelle liefert weiterhin ein Emoji, es bestimmt nur das Motiv.
+const ZEICHEN = { malen: "🎨🖌✂🖍🧶🏺", bahn: "🚂🚃🚆🚋🚞🚌", wald: "🌳🌲🌿🍃🏕🥾🍂🌱🍄", regen: "🌧☔🏊💦🌦", buehne: "🎭🎪🎬🎤🤡", idee: "💡📚🔬🧪", ort: "📍🏰🏛" };
+function zeichen(emoji) {
+  const e = [...String(emoji || "")][0];
+  const name = Object.keys(ZEICHEN).find((k) => e && ZEICHEN[k].includes(e)) || "kompass";
+  const img = new Image(52, 52); img.src = `/assets/zeichen/${name}.svg`; img.alt = ""; img.className = "zeichen";
+  return img;
+}
+
 function render(ed) {
   document.getElementById("ed-place").textContent = ed.place;
   document.getElementById("ed-week").textContent = " · " + ed.week_label;
@@ -40,7 +49,7 @@ function render(ed) {
   ed.tips.forEach((t) => {
     const n = tpl.content.cloneNode(true);
     const li = n.querySelector(".tip"); li.dataset.day = t.day || "both"; li.dataset.indoor = t.indoor ? "1" : "0"; li.dataset.free = isFree(t.price) ? "1" : "0";
-    n.querySelector(".tip-emoji").textContent = t.emoji;
+    n.querySelector(".tip-emoji").append(zeichen(t.emoji));
     n.querySelector(".tip-title").textContent = t.title;
     n.querySelector(".tip-line").textContent = [t.time, t.venue, fmtKm(t.distance_km)].filter(Boolean).join(" · ");
     const badges = n.querySelector(".tip-badges");
