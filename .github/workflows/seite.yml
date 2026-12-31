@@ -1,0 +1,73 @@
+name: Prüfen und veröffentlichen
+
+# Die Website geht nur online, wenn alle Prüfungen bestehen. Scheitert eine, bleibt die vorherige Fassung stehen.
+# Bedingung dafür: Unter Settings, Pages, Source steht «GitHub Actions». Solange dort ein Zweig gewählt ist,
+# veröffentlicht GitHub jede Änderung selbst, und dieser Ablauf meldet Fehler nur.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Prüfen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Prüfwerkzeuge nach Sperrdatei einrichten
+        run: npm ci --ignore-scripts
+        working-directory: .github/pruefungen
+      - name: Alle Prüfungen
+        run: npm run pruefen
+        working-directory: .github/pruefungen
+      - name: Website ohne Prüfwerkzeuge zusammenstellen
+        run: |
+          mkdir "$RUNNER_TEMP/seite"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/seite"
+          rm -rf "$RUNNER_TEMP/seite/.github"
+      - name: Website übergeben
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/seite
+          include-hidden-files: true
+
+  veroeffentlichen:
+    name: Veröffentlichen
+    needs: pruefen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.ausliefern.outputs.page_url }}
+    steps:
+      - id: quelle
+        name: Quelle der Website lesen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          art=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "art=$art" >> "$GITHUB_OUTPUT"
+          if [ "$art" != workflow ]; then echo "::warning::Die Website geht noch ungeprüft online. Bitte unter Settings, Pages, Source auf «GitHub Actions» stellen."; fi
+      - id: ausliefern
+        if: steps.quelle.outputs.art == 'workflow'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

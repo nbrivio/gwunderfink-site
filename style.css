@@ -34,7 +34,7 @@ img{max-width:100%;height:auto}
 mark{background:linear-gradient(transparent 48%,var(--sunny) 48%,var(--sunny) 94%,transparent 94%);color:inherit;padding:0 .08em;border-radius:3px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--forest);color:#fff;padding:10px 14px;border-radius:var(--r-s);z-index:99}
 .skip:focus{left:8px}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:var(--r-s)}
+:focus-visible{outline:3px solid var(--blau);outline-offset:3px;box-shadow:0 0 0 3px #fff;border-radius:var(--r-s)}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
 
 /* ---------- Buttons ---------- */
@@ -220,7 +220,7 @@ body.ready .stage .sticker{animation:pops .5s 1.7s cubic-bezier(.3,1.5,.5,1) for
 .signup label>span{font-weight:600;font-size:.95rem;color:var(--forest)}
 .signup label small{color:var(--ink-soft);font-weight:400}
 .signup input:not([type=checkbox]),.signup select{font:inherit;padding:14px 16px;border-radius:var(--r-s);border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
-.signup input:focus,.signup select:focus{border-color:var(--forest);outline:0}
+.signup input:focus,.signup select:focus{border-color:var(--forest)}
 .signup select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230E4D3E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
