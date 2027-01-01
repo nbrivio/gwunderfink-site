@@ -97,6 +97,26 @@ for (const [, adresse] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 if (!(await lies('robots.txt')).includes('Sitemap:')) b.melde('robots.txt', 'Verweis auf die Sitemap fehlt');
 
+// Kurzfassung und Produktbegriffe für Suchmaschinen und Assistenten.
+if (!(await gibtEs('llms.txt'))) b.melde('llms.txt', 'Datei fehlt');
+else {
+  const text = await lies('llms.txt');
+  if (!/^# \S.*\n\n> \S/.test(text)) b.melde('llms.txt', 'beginnt nicht mit Name und Kurzbeschrieb');
+  if (/ß|\s[—–]\s/.test(text)) b.melde('llms.txt', 'ß oder Gedankenstrich');
+  for (const [, adresse] of text.matchAll(/\]\((https?:[^)]+)\)/g)) {
+    const u = new URL(adresse);
+    if (u.hostname === domain && !(await gibtEs(lokal('index.html', u.pathname)))) b.melde('llms.txt', `Seite fehlt: ${adresse}`);
+  }
+}
+{
+  const html = await lies('index.html');
+  const knoten = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([, d]) => { try { const j = JSON.parse(d); return j['@graph'] ?? [j]; } catch { return []; } });
+  const begriffe = [...new Set(knoten.flatMap((k) => [k.knowsAbout ?? [], k.keywords ?? []].flat()))];
+  const sichtbar = html.replace(/<(script|style|template)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+  if (begriffe.length < 2) b.melde('index.html', 'Produktbegriffe fehlen in den strukturierten Daten (knowsAbout oder keywords)');
+  for (const wort of begriffe) if (!sichtbar.includes(wort.toLowerCase())) b.melde('index.html', `Produktbegriff steht nicht auf der Startseite: ${wort}`);
+}
+
 // Kontakt für Sicherheitsmeldungen (RFC 9116). Das Ablaufdatum ist fest, darum rechtzeitig vorher melden.
 const sicherheit = '.well-known/security.txt';
 if (!(await gibtEs(sicherheit))) b.melde(sicherheit, 'Datei fehlt');
