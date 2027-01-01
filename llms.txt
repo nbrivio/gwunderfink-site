@@ -1,0 +1,26 @@
+# Gwunderfink
+
+> Gwunderfink ist ein WhatsApp-Newsletter mit Ausflugsideen für Familien im Kanton Aargau. Jeden Donnerstag um 8 Uhr kommen drei bis fünf geprüfte Ausflüge, Anlässe und Tipps rund um den eigenen Ort.
+
+## Auf einen Blick
+
+- Stand: Die Anmeldung ist noch nicht offen, sie geht in Kürze auf.
+- Preis: in der Testphase gratis, kein Zahlungsmittel nötig
+- Häufigkeit: eine Nachricht pro Woche, jederzeit abbestellbar mit STOP
+- Gebiet: Pilot im Kanton Aargau, rund 15 Kilometer um die gewählte Postleitzahl, auch über die Kantonsgrenze hinweg
+- Jeder Tipp nennt Zeit, Ort, Preis und den Link zum Veranstalter
+- Keine Werbung, keine Weitergabe der Telefonnummer
+- Anbieterin: Ryse Solutions KLG, Talackerstrasse 15, 5037 Muhen, Schweiz
+- Kontakt: hallo@gwunderfink.ch
+
+## So entstehen die Tipps
+
+- Quellen: Gemeindeagenden, Veranstalter, Bibliotheken, Museen, Vereine und Familienblogs der Region
+- Am Mittwoch werden Datum, Ort, Alter, Preis und Anmeldung gegen die Originalquelle geprüft.
+- Am Donnerstag um 8 Uhr geht für jeden Ort eine eigene Ausgabe hinaus.
+
+## Seiten
+
+- [Startseite](https://gwunderfink.ch/): Angebot, Ablauf und häufige Fragen
+- [Support und Kontakt](https://gwunderfink.ch/legal/support.html)
+- [AGB](https://gwunderfink.ch/legal/agb.html), [Datenschutz](https://gwunderfink.ch/legal/datenschutz.html) und [Impressum](https://gwunderfink.ch/legal/impressum.html)
