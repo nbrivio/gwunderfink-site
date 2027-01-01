@@ -13,6 +13,8 @@ body.edition{display:block;background:#fff}
 .chip.is-on{background:var(--gruen);color:#fff}
 
 .tips{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+/* Platz für fünf Tipps, bis sie geladen sind. Sonst springt der Inhalt darunter. */
+.js .tips:empty{min-height:100vh}
 .tip[hidden]{display:none}
 .tip details{background:#fff;border-radius:16px;border:1px solid var(--linie);overflow:hidden}
 .tip summary{list-style:none;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px 14px;cursor:pointer}
@@ -44,6 +46,6 @@ body.edition{display:block;background:#fff}
 .ed-foot{max-width:640px;margin:0 auto;padding:0 16px 48px;text-align:center;color:var(--grau);font-size:.88rem}
 .ed-foot .btn{width:100%;margin-bottom:16px}
 .ed-foot nav{display:flex;gap:16px;justify-content:center}
-.ed-foot a{color:var(--gruen)}
+.ed-foot a{color:var(--gruen);padding-block:6px}
 .empty{background:#fff;border-radius:16px;padding:28px;text-align:center;color:var(--grau)}
 @media(max-width:520px){.ed-head .logo{flex:none}.ed-meta{min-width:0}#ed-week{display:none}}

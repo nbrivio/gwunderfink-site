@@ -259,6 +259,8 @@ footer{padding:48px 0 40px;color:var(--ink-soft);font-size:var(--fs-0)}
 .foot-in a:hover{text-decoration:underline;text-decoration-color:var(--sunny);text-decoration-thickness:2px}
 .foot-brand img{height:26px;width:auto;margin-bottom:10px}
 .foot-legal{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* Grössere Fläche zum Antippen, das Bild bleibt gleich. */
+.foot-in li a,.foot-legal a{padding-block:6px}
 @media(max-width:700px){.foot-in{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 /* ---------- Subseiten (Legal, Danke) ---------- */
