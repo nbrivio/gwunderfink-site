@@ -97,4 +97,15 @@ for (const [, adresse] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 if (!(await lies('robots.txt')).includes('Sitemap:')) b.melde('robots.txt', 'Verweis auf die Sitemap fehlt');
 
+// Kontakt für Sicherheitsmeldungen (RFC 9116). Das Ablaufdatum ist fest, darum rechtzeitig vorher melden.
+const sicherheit = '.well-known/security.txt';
+if (!(await gibtEs(sicherheit))) b.melde(sicherheit, 'Datei fehlt');
+else {
+  const text = await lies(sicherheit);
+  if (!/^Contact: (mailto:|https:)\S+$/m.test(text)) b.melde(sicherheit, 'Kontakt fehlt');
+  if (!text.includes(`Canonical: https://${domain}/${sicherheit}\n`)) b.melde(sicherheit, 'Adresse passt nicht zur Domain');
+  const tage = (Date.parse(text.match(/^Expires: (\S+)$/m)?.[1]) - Date.now()) / 864e5;
+  if (!(tage > 30)) b.melde(sicherheit, 'läuft in weniger als 30 Tagen ab oder hat kein gültiges Ablaufdatum');
+}
+
 b.schliesse(`${seiten.length} Seiten`);
